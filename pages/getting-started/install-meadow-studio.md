@@ -12,11 +12,13 @@ order: 3
         style="position:absolute;top:0;left:0;width:100%;height:100%;" 
         frameborder="0" 
         allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-        title="Install Unity"
+        title="Install Meadow Studio"
         allowfullscreen>
     </iframe>
 </div>
 <script src="https://player.vimeo.com/api/player.js"></script>
+
+<p style="margin-top:-1.5em"><em>This video uses Unity 2023 and Meadow Studio 0.3. Most steps are still the same, but the written guide on this page is the source of truth.</em></p>
 
 # Use Meadow in an Existing Project
 
@@ -27,8 +29,11 @@ It is easy to use Meadow in an existing Unity project, you just need to install 
 ## Download Meadow Studio 
 
 1. Go to: [Download Meadow Studio](https://app.meadow.space/dashboard/meadow-studio) [(https://app.meadow.space/dashboard/meadow-studio)](https://app.meadow.space/dashboard/meadow-studio).
-2. Click Download (the large white button in the bottom of the page). Once downloaded, drag and drop the package into your project window.
-3. You should now see the Meadow tab in the Unity editor. 
+2. Click **Download Meadow Studio** at the top of the page. Once downloaded, drag and drop the package into your Project window, and press **Import**.
+3. When the import is done, the **Meadow Setup Wizard** opens and installs the packages Meadow needs. This takes a few minutes, and Unity reloads a few times along the way. When it's done you see a summary:
+![The Meadow Setup Wizard summary](../images/meadow-setup-summary.webp "Setup summary")
+4. Press **Finish**. You now have a **Meadow** menu in Unity's top menu bar.
+![The Meadow menu](../images/meadow-menu-studio.webp "Meadow menu")
 
 ![alt_text](../images/meadow-studio.webp "Meadow Studio Tab")
 

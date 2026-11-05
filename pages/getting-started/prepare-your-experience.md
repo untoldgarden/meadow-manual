@@ -18,19 +18,19 @@ Here's a detailed breakdown:
 
 ## Add your experience as children to an empty GameObject
 
-1. In Unity, create a new empty object in your Hierarchy. This is the root object of your experience, that will contain all the other objects. 
+1. In Unity, right click in the Hierarchy and choose **Create Empty**. Name it `MyExperience`. This is the root object of your experience, that will contain all the other objects. 
 
 ><b><font color="red">Important:</font></b> Make sure that the root object is at position X = 0, Y = 0, Z = 0. Otherwise your experience will be placed in the wrong location in Meadow.
 
-![alt_text](../images/create-prefab-root.webp "image_tooltip")
+![The root object at position 0, 0, 0](../images/create-prefab-root.webp "Root object")
 
 2. Select all the objects that you have created for your experience.
 
-![alt_text](../images/select-experience-objects.webp "image_tooltip")
+![Select the objects](../images/select-experience-objects.webp "Select the objects")
 
 3. Drag them on top of the new empty object. This turns them into children to that object.
 
-![alt_text](../images/child-to-prefab-root.webp "image_tooltip")
+![The objects are now children of MyExperience](../images/child-to-prefab-root.webp "Children of the root object")
 
 > **<font color="red">Important:</font>** Make sure to not include any cameras in your prefab. The camera is automatically created by Meadow when your experience is opened.
 
@@ -38,7 +38,7 @@ Here's a detailed breakdown:
 >
 ><br>
 >
->In the example above you see that both the tuna 3D model and the Audio Source are children to the newly created GameObject named MyExperience. 
+>In the example above you see that both the Fox and the Forest Sound are children of the newly created GameObject named MyExperience. 
 
 <br>
 
@@ -48,9 +48,9 @@ The Meadow Experience component tells the Meadow platform that this is an experi
 
 1. Select the empty object you just created.
 2. Press "Add Component", search for **Meadow Experience**, and add it. The component is located in the namespace `Meadow`.
-3. Unity also adds an **AR Settings** component, which holds the placement and AR settings. If your experience doesn't use AR, press **Disable AR** on the Meadow Experience component to remove it.
+3. Unity also adds an **AR Settings** component, which holds the placement and AR settings. If your experience doesn't use AR, press **Disable AR** on the Meadow Experience component to remove it. An experience without AR needs its own camera if it has visual content. Meadow also works for experiences without anything to look at, like interactive multiplayer audio experiences.
 
-![alt_text](../images/add-content-component.webp "image_tooltip")
+![Add the Meadow Experience component](../images/add-content-component.webp "Add Component > Meadow Experience")
 
 > **<font color="red">Important:</font>** Always use **Meadow Experience**, not the plain **Experience** component from the `XREF` namespace. The plain component is used internally and can cause unexpected behaviour in the Meadow app. If your experience already has a plain Experience component, select it and press **Upgrade to MeadowExperience** in the red banner at the top of the Inspector. Your settings are kept, and AR settings are moved to a new AR Settings component. If you don't see the banner, [update your packages](/update-packages/).
 
@@ -58,7 +58,7 @@ The Meadow Experience component tells the Meadow platform that this is an experi
 
 The Meadow Experience and AR Settings components include a number of settings which tell the Meadow app how your experience should be presented in the app. For a full list of settings, see the [Experience component documentation](/experience-component/).
 
-![alt_text](../images/experience-component.webp "Experience component")
+![alt_text](../images/experience-component-inspector.webp "Experience component")
 
 >Here are the most important settings, found on the AR Settings component:
 >
@@ -68,10 +68,6 @@ The Meadow Experience and AR Settings components include a number of settings wh
 >
 >- **Placement Distance**: 
 >  Distance from the user at which the experience will be placed (non-geospatial only.)
->
->- **Reposition Type**: 
->  Determines how the experience should be repositioned when positioning improves.
->  (applies to geospatial or VerticalPositioning.Floor only.)
 >
 >- **Vertical Positioning**: 
 >   - Floor: Experience is placed on the floor.
@@ -86,9 +82,11 @@ Now you need to add the experience you have created to your folder in the Projec
 1. Select the root object of your experience (the one with the Meadow Experience component.)
 2. Drag it into the empty area of your folder in the Project Window. 
 
-![alt_text](../images/create-prefab.webp "image_tooltip")
+![Drag the root object into your folder](../images/create-prefab.webp "Create a prefab")
 
-3. You should now see a blue cube in your folder. This is a prefab of your experience and is what will be played in Meadow.
+3. You should now see your experience in the folder, and the object turns blue in the Hierarchy. This is a prefab of your experience, and it is what will be played in Meadow.
+
+![The prefab in the folder](../images/prefab-in-folder.webp "The prefab")
 
 > **Important:** Changes to the prefab in your scene is not automatically applied to the prefab in your project folder. You need to manually apply any changes by selecting the prefab in the scene, finding the little toggle called "Overrides" in the inspector, and then press "Apply all". This is so that you can have different settings for your prefab in different scenes, but it's not really useful for our purposes. If you have changed things in your experience but the changes are not showing in Meadow, then forgetting to apply overrides is most likely the reason.
 >
@@ -99,28 +97,26 @@ Now you need to add the experience you have created to your folder in the Projec
 >- **On macOS**: Press **Cmd + Alt + A**.
 >- **On Windows**: Press **Ctrl + Alt + A**.
 
-![alt_text](../images/apply-overrides.webp "image_tooltip")
+![Overrides > Apply All](../images/apply-overrides.webp "Apply overrides")
 
 ## Add your files to an asset bundle 
 
 Now we need to tell Unity that everything in this folder should be built into an asset bundle. Unity’s UX for this is a bit cumbersome, but you only need to do this once.
 
 1. Navigate to your Assets folder in the Project Window.
-![alt_text](../images/asset-folder.webp "image_tooltip")
 2. Select your folder, but do not enter it.
-3. In the bottom right corner, you see a teeny tiny text saying “Asset Labels.”
-![alt_text](../images/asset-labels.webp "image_tooltip")
-4. Press this text to see the asset bundle menu. 
-![alt_text](../images/asset-menu.webp "image_tooltip")
-5. Press the foldout menu that currently says “None”.
-6. Press new. 
-![alt_text](../images/asset-menu-open.webp "image_tooltip")
-7. Give your asset bundle a sensible name so you can easily recognize it later. This tells Unity that every file in this folder should be built into this asset bundle. This is what you will upload to our platform. 
+![Select the folder](../images/asset-folder.webp "Select the folder")
+3. At the bottom of the Inspector you find **Asset Labels**, with a dropdown called **AssetBundle**. If you don't see it, press the small **Asset Labels** bar to expand it.
+![Asset Labels in the Inspector](../images/asset-labels.webp "Asset Labels")
+4. Press the dropdown that currently says **None**, and choose **New...**.
+![AssetBundle > New...](../images/asset-menu-open.webp "New asset bundle")
+5. Give your asset bundle a sensible name so you can easily recognize it later, and press Enter. This tells Unity that every file in this folder should be built into this asset bundle. This is what you will upload to Meadow.
+![Name the asset bundle](../images/asset-bundle-name.webp "Asset bundle name")
 
-> **<font color="red">Important: </font>** Do not use spaces, special characters or capital letters in the name of your asset bundle. This will cause errors when loading it in Meadow. Name it something like “myexperience”, “mrsnail” or "thesquarelevelone".
+> **<font color="red">Important: </font>** Do not use spaces, special characters or capital letters in the name of your asset bundle. This will cause errors when loading it in Meadow. Name it something like `myfirstexperience`, `mrsnail` or `thesquarelevelone`.
 
 <br>
 
 ## Upload your experience using Meadow Studio
 
-Your experience is now ready to upload to Meadow! Follow the instruction [**here**](https://manual.meadow.space/upload-to-meadow/).
+Your experience is now ready to upload to Meadow! Follow the instructions in [**Upload to Meadow**](/upload-to-meadow/).

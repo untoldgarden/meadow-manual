@@ -18,6 +18,8 @@ order: 1
 </div>
 <script src="https://player.vimeo.com/api/player.js"></script>
 
+<p style="margin-top:-1.5em"><em>This video uses Unity 2023 and Meadow Studio 0.3. Most steps are still the same, but the written guide on this page is the source of truth.</em></p>
+
 ## Installing Unity {#installing-unity}
 
 Your Unity installs and projects are managed through an application called Unity Hub. You need to download this software to install and use Unity. It’s similar to Adobe Creative Cloud.

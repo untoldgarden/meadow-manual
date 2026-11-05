@@ -18,6 +18,8 @@ order: 2
 </div>
 <script src="https://player.vimeo.com/api/player.js"></script>
 
+<p style="margin-top:-1.5em"><em>This video uses Unity 2023 and Meadow Studio 0.3. Most steps are still the same, but the written guide on this page is the source of truth.</em></p>
+
 # Navigate the Unity editor  {#navigate-the-unity-editor}
 
 Unity is like a theatre stage, or film set, where all the components of your experience come together. It will not do anything unless you put great assets and actors following a good script on it.
@@ -73,7 +75,7 @@ Rotating:
 * **Mac:** Hold down the ‘Option’ key, click and drag with your mouse or trackpad.
 * **Windows:** Hold down the ‘Alt’ key, click and drag with your mouse.
 
-Dolly (Pan):
+Pan:
 
 
 
@@ -101,7 +103,7 @@ By default, Unity will have placed a Camera and a Directional Light here. \
  \
 In the hierarchy, you are working in what is called a Scene. A scene in Unity works pretty much like a scene in any other context. If you create a game for example, every level might be a scene. In this example, and in most other cases, you only need to work in one scene. 
 
-**IMPORTANT: **The scene is the only thing that isn’t saved automatically in Unity. You need to manually save the scene by pressing cmd + s (ctrl + s on Windows.) If you do not do this, the way you have configured your hierarchy will be lost.
+**IMPORTANT:** The scene is the only thing that isn’t saved automatically in Unity. You need to manually save the scene by pressing cmd + s (ctrl + s on Windows.) If you do not do this, the way you have configured your hierarchy will be lost.
 
 
 ## Inspector Window {#inspector-window}

@@ -12,15 +12,17 @@ order: 6
         style="position:absolute;top:0;left:0;width:100%;height:100%;" 
         frameborder="0" 
         allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-        title="Install Unity"
+        title="Upload to Meadow"
         allowfullscreen>
     </iframe>
 </div>
 <script src="https://player.vimeo.com/api/player.js"></script>
 
+<p style="margin-top:-1.5em"><em>This video uses Unity 2023 and Meadow Studio 0.3. Most steps are still the same, but the written guide on this page is the source of truth.</em></p>
+
 # Upload to Meadow {#upload-to-meadow}
 
-To upload your experience to Meadow you will use the Meadow plugin for Unity. If you are using the template project this is already installed, but if you are using your own project you will need to [install Meadow Studio](https://manual.meadow.space/install-meadow-studio/).
+To upload your experience to Meadow you will use the Meadow plugin for Unity. If you haven't already, [install Meadow Studio](/install-meadow-studio/) first.
 
 Before you get started with Meadow Studio you need to create an account on Meadow and create an experience.
 
@@ -29,10 +31,10 @@ Before you get started with Meadow Studio you need to create an account on Meado
 Meadow is still in a closed beta, so your email need to be whitelisted by us before you can create an account. Contact support to get your email whitelisted.
 
 1. Go to: [https://app.meadow.space/](https://app.meadow.space/).
-![alt_text](../images/webapp-homepage.webp "Meadow Homepage")
-2. Press "Login" at the top right corner. 
-![alt_text](../images/webapp-login.webp "Login")
-3. Sign up with an email you have access to. 
+2. Press **Login** at the top right corner.
+![The Meadow homepage](../images/webapp-homepage.webp "Login")
+3. Click **Create an account**, and sign up with an email you have access to.
+![Sign in](../images/webapp-login.webp "Create an account")
 
 >**<font color="red">Important:</font>** The verification email sometimes ends up in the trash. Certain non-standard email providers and government accounts blocks our verification email, use a standard gmail or outlook address instead. 
 
@@ -41,20 +43,14 @@ Meadow is still in a closed beta, so your email need to be whitelisted by us bef
 
 ## Create your experience on Meadow
 
-1. Press your profile image, and then "Dashboard."
-![alt_text](../images/webapp-logged-in.webp "Logged in")
-2. In the dashboard, go to the "Experiences" tab. Here you can and manage all your experiences.
-![alt_text](../images/webapp-experiences.webp "Experiences")
-2. On the top right, click "+ New Experience."
-![alt_text](../images/webapp-new-experience.webp "Details")
-3. Fill in the Title, add an image, and add a description. You don't need to add anything apart from the title now, and can always edit these later.
-4. Skip past the Deploy section for now as we will handle this from Unity.
-5. In the "Distribution" section you can place your experience. You **do not** need to do this to test the experience, if you keep the toggle "Available anywhere" the experience can be opened at any location. If you want to place it somewhere and make it show up on the in-app map, search for a location and double click anywhere on the map. 
-![alt_text](../images/webapp-distribution-step.webp "Map")
-6. Placement Type decides how your experience will be positioned in the world. 
-- **In Front Of Camera**: The experience will be placed in front of the camera when the user opens it, at the `Placement Distance` specified in the Experience component. 
-- **Geospatial**: The experience will be placed at a physical location in the world using Google's Visual Positioning System, which uses Google Streetview to place it. Accuracy varies depending on location, but can be below 1 meter in ideal conditions.
-7. Save the experience as a draft for now. You can publish it later. 
+1. Press your profile image, and then **Dashboard**.
+![The profile menu](../images/dashboard-avatar-menu.webp "Dashboard")
+2. Go to **Experiences**, and click **+ New Experience**.
+![Experiences](../images/webapp-experiences.webp "New Experience")
+3. Give your experience a title, and press **Create**.
+![Create Experience](../images/webapp-new-experience.webp "Create Experience")
+
+That's it, your experience now exists. It is private until you publish it, and you can add an image, a description and a location whenever you like. To place it on the map, see [Geospatial](/geospatial/).
 
 <br>
 
@@ -64,44 +60,45 @@ Now it's time to upload your experience to Meadow.
 
 <br>
 
-### Login to Meadow Studio
+### Log in to Meadow Studio
 
-1. Find the Meadow tab in Unity and open the Meadow Studio window. 
-2. Log in with the details you used when first making your Meadow account. 
-![alt_text](../images/meadow-studio.webp "Meadow Studio Experiences")
-3. Here you will see all your experiences listed. Click refresh if something is not up to date. 
-
-<br>
-
-### Upload to Meadow
-
-1. Open the experience you would like to upload to.
-2. In the drop down `Asset Bundle`, select the bundle you would like to upload. This is the bundle that you assigned to your project folder. [See instructions here.](https://manual.meadow.space/upload-to-meadow.html#add-your-files-to-an-asset-bundle)
-3. Specify if this is the Experience Bundle or the Map Marker Bundle. [See Map Marker instructions here.](https://manual.meadow.space/map-marker.html)
-4. Select the platforms for which you would like to upload the experience.
-5. Click <b style="color: #559859;">Upload to Meadow</b>.
-6. The process takes a while the first time it's done as Unity has some caching to do. Subsequent uploads will be faster.
-7. If you have more updates to publish later on, simply repeat this process to update again.
-
-![alt_text](../images/meadow-studio-upload.webp "Meadow Studio Upload")
-
-
-> **Important:** Make sure to choose the correct asset bundle and bundle type. 
->
-><br>
->
->Example: choose Asset bundle `myexperience` and Bundle type `Experience` to upload the experience for the asset bundle `myexperience` to Meadow.
+1. In Unity's top menu bar, choose **Meadow > Meadow Studio**.
+![Meadow > Meadow Studio](../images/meadow-menu-studio.webp "Meadow menu")
+2. Log in with the email and password you used when you made your Meadow account.
+3. You now see all your experiences listed. Press the refresh button if something is not up to date.
+![Your experiences in Meadow Studio](../images/studio-experiences.webp "Meadow Studio experiences")
 
 <br>
 
-## Test your experience in the Meadow app
+### Publish to Meadow
 
-You are now ready to test your experience in the Meadow app! 
+1. Click the experience you would like to publish to.
+2. In **Experience bundle**, choose the asset bundle you made for your experience folder. [See how to make one here.](/prepare-your-experience/#add-your-files-to-an-asset-bundle)
+![Choose the experience bundle](../images/studio-experience-bundle.webp "Experience bundle")
+3. (Optional) In **Map marker bundle**, choose the bundle with your map marker. It is published together with the experience. [See Map Marker for how to make one.](/map-marker/)
+4. (Optional) Open **Inspect contents** to see which files are in the bundle, and how large it is.
+![Inspect contents](../images/studio-inspect-contents.webp "Inspect contents")
+5. Under **Platforms**, tick the platforms you want to publish to. Keeping both **iOS** and **Android** ticked has no downside, and lets everyone open your experience.
+6. Click <b style="color: #559859;">Publish to Meadow</b>.
+![Publish to Meadow](../images/studio-publish.webp "Publish to Meadow")
+7. Building takes a while the first time, as Unity has some caching to do. Subsequent uploads usually take around 30 seconds.
+8. When it's done, a window shows a QR code and a link to your experience. Scan it with your phone to open the experience straight away.
+
+> This QR code is made for testing, and assumes the Meadow app is already installed. When you share your experience with your audience, use the QR code from the [web dashboard](/qr-code/) instead: it also takes visitors without the app through the app store.
+
+To publish an update later, simply repeat these steps.
+
+> **Important:** Make sure you choose the right bundles. The experience bundle must contain exactly one Meadow Experience, and the map marker bundle must contain no Meadow Experience and no camera. Meadow Studio checks this before it builds, and tells you if something is wrong.
+
+<br>
+
+## Open your experience in the Meadow app
+
+You can also find your experience in the Meadow app, without the QR code: 
 
 1. Open the app on your device. 
 2. Press the profile icon in the bottom right corner. 
-3. Log into your Meadow account. 
-> **Note:** There is currently a bug with pasting in your password, so you need to type it in manually. We apologize for the inconvenience, and are working on a fix for this.
+3. Log into your Meadow account.
 4. You will now see the experience listed on your profile. 
 5. Press the experience to open it.
 6. Press "Enter Experience" to open it in AR.
@@ -116,8 +113,9 @@ You can add collaborators to your experience to work on it together. This is gre
 2. Add the email address of the people you would like to invite to be able to edit the experience. There are two roles for collaborators:
 - **Viewer:** Viewers can see the experience but not edit or upload. They need to log in to their Meadow account in the app.
 - **Editor:** Editors can upload asset bundles, change texts, images, and place the experience. 
+- **Owner:** Owners have full control of the experience, like the person who created it.
 
-![alt_text](../images/webapp-permissions.webp "Permissions")
+![The Permissions tab](../images/webapp-permissions.webp "Permissions")
 
 <br>
 
@@ -126,7 +124,8 @@ You can add collaborators to your experience to work on it together. This is gre
 So, you have tested your experience and it works great! Now it's time to publish it to the world. 
 
 1. Go to the experience in the web app.
-2. On the top right, click Publish.
-3. For an experience to be published it needs to have an image and a description.
+2. On the top right, click **Make Public**.
+![Make Public](../images/webapp-make-public.webp "Make Public")
+3. For an experience to be published it needs to have an image, a description, a short description and a category.
 
-> **Note:** It is currently not possible to unpublish an experience. If you need to unpublish, contact support.
+> **Note:** You can make a published experience private again with **Make Private**, unless it is monetised.

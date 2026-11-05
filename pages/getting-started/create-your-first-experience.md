@@ -8,127 +8,124 @@ order: 4
 
 # Create your first experience {#create-your-first-experience}
 
-To get a grasp of how the Unity editor works we will create a simple experience with a flying creature emitting a sound. 
+Let's build a small experience together: a little fox sitting in a forest of sound. Along the way you will learn the basics of bringing models and audio into Unity, which is all you need to start making your own work.
 
-
-
-## Find your model 
-
-Unity is _not_ a modelling tool, you need to import models from elsewhere. However, that doesn't mean you need to create all models yourself.  \
- \
-There are tons of good sites for finding 3D models, both free and paid.  
-
- 
-### Good 3D model marketplaces
-
-Turbosquid, the Marks & Spencer of 3D models. High quality but often expensive. [https://www.turbosquid.com/](https://www.turbosquid.com/)
-![alt_text](../images/turbosquid.webp "image_tooltip")
-
-CGTrader, the Lidl of 3D models. Affordable and with a great selection, but there’s a lot of crap as well. [https://www.cgtrader.com/](https://www.cgtrader.com/)
-![alt_text](../images/cgtrader.webp "image_tooltip")
-
-GrabCAD Library, the thrift shop of 3D models. Here you can find anything from ugly vases to accurate egnineering models of the ISS. [https://grabcad.com/library](https://grabcad.com/library)
-![alt_text](../images/grabcad.webp "image_tooltip")
-
-### Fileformats
-
-Standard 3D model formats for Unity is OBJ and FBX, while certain others can be used as well.  \
- \
-**OBJ:** a great format for static models. 
-
-**FBX:** can contain animations, and is the most common format for game development. 
-
-In most 3D market places you can toggle search results by file format. 
-
-Let’s find a model
-
-1. Go to [https://www.cgtrader.com/](https://www.cgtrader.com/).
-2. Create an account (unfortunately required on all 3D libraries.)
-3. Search for something, like dragon, butterfly or tuna.
-4. Toggle "Free" and set Formats to Autodesk FBX.
-5. Press "Download."
-6. You need to wait 20 seconds for some stupid reason.
-7. Unzip it.
-
-[Here is a link to a free Tuna model](https://www.cgtrader.com/free-3d-models/animals/fish/tuna-fish-9f41924a-83d4-478e-a8e9-370946f141b3)
-
-
-## Import your model into Unity
-
-1. Create a new folder in your Project Window by right clicking in the empty area of the window, choosing **Create** > **Folder**.
-![alt_text](../images/create-folder.webp "image_tooltip")
-2. Give it the name of your project, or what ever makes sense in your context.
-![alt_text](../images/name-folder.webp "image_tooltip")
-3. Double click the folder to enter it.
-4. Drag and drop it from Finder (or Explorer) into your empty folder in Unity. 
-![alt_text](../images/add-download-to-unity.webp "image_tooltip")
-5. You should now see your downloaded model inside the project window. 
-![alt_text](../images/download-in-project-window.webp "image_tooltip")
-
-## Add the object to your scene.
-
-
-1. Drag and drop it from your folder in the project window to the hierarchy to place it in the scene. 
-![alt_text](../images/add-object-to-hierarchy.webp "image_tooltip")
-2. You should now see the 3D model in your scene. 
-![alt_text](../images/object-in-scene.webp "image_tooltip")
-3. Check the size of the model. Sometimes 3D models imported into Unity have very different scale. Unity’s default unit is meters, so if the object is modelled in millimeters it will be larger than it should. 
-    1. An easy way to check the size is to create a default cube in the scene. Those are always 1x1x1 meters. 
-    2. Right click in the Hierarchy and select 3D Object > Cube to create a cube.
-    ![alt_text](../images/create-cube.webp "image_tooltip")
-    3. You can see that the Tuna is a realistic scale. However, it might be a bit large to see in AR. Let’s make it half the size for clarity.
-    ![alt_text](../images/measurement-cube.webp "image_tooltip")
-    4. Select the model in the Hierarchy and find the Transform component in the Inspector. 
-    ![alt_text](../images/scale-model.webp "image_tooltip")
-    5. Change the scale to 0.5 on all axises. (Tip: toggle the little chain icon to the left of the scale to keep the proportions.)
-    6. Delete the Cube, as we don’t need it anymore. Select it and press cmd + delete (ctrl + delete on Windows.)
-
-## Add an audioclip
-
-Unity works with most common audio formats, like WAV and MP3. Unity will compress all audio when building an experience. For experiences where audio is essential you want to avoid double-compression, so then a lossless format like WAV is preferable.
-
-1. Find an audioclip you would like to use, and import it to your project folder in the same way as you did with the 3D model. 
-![alt_text](../images/add-audio-clip.webp "image_tooltip")
-2. Create an Audio Source. An Audio Source is a virtual speaker in space. 
-    1. In your Hiearchy, right click and select ‘Create Empty’. This creates an empty gameobject, which is a type of entity that doesn’t exist in the real world; an object with nothing but a position, rotation, and scale. 
-    ![alt_text](../images/create-empty.webp "image_tooltip")
-    2. Name it ‘AudioSource’ or something similar, so that you can keep track of it. 
-    3. Select the ‘AudioSource’ object.
-    4. In the Inspector, press Add Component.
-    ![alt_text](../images/add-component.webp "image_tooltip")
-    5. Search for Audio Source and press it.
-    6. Now you have added an AudioSource component to your empty object. 
-    7. In the little slot for AudioClip, press the circle to the left. 
-    ![alt_text](../images/assign-audio-clip.webp "image_tooltip")
-    8. Double click the audio clip you imported to Unity earlier to the audio source. 
-    ![alt_text](../images/select-audio-clip.webp "image_tooltip")
-    9. Change the Spatial Blend of the AudioSource to 3D to turn it into 3D sound, ie sound that gets lower the further you go from it. 
-    10. In 3D Sound Settings, change the Max Distance to e.g 3 meters, so it will be easier to perceive the difference. 
-    11. Your AudioSource should now look like this. 
-    ![alt_text](../images/audiosource-settings.webp "image_tooltip")
-
-## Play your scene to test it. 
-
-1. Press the big play button in the top. Unity will load for a while. 
-![alt_text](../images/play-scene.webp "image_tooltip")
-2. Select the Camera. 
-![alt_text](../images/move-camera-in-playing-scene.webp "image_tooltip")
-3. Move the Camera around with the arrows. You should hear the sound get louder as you approach your 3D model, and lower as you go away from it. 
-> **<font color="red">DON’T FORGET TO UNPLAY!</font>** When in Play Mode, no changes to your scene are saved. It is *very* easy to forget this. 
-
-## Add an animation to your model. 
-
-If you want a model with animations, add the search parameter ‘Animated’ on any of the 3D market places. The Tuna fish used above has an animation in the model. 
-
-1. You can see if the model has imported animations correctly by selecting the model in the Project window, and then looking in the animation tab in the inspector. If there are animations you can play them there to see how they look.
-2. _Continuing soon…_
-
-## Save your scene
-
-Remember to save your scene when you are done, so you don’t loose your work. Most things you do in Unity is saved automatically as you are working directly towards the project folder. However, the scene is not saved automatically. Any arrangement of objects, audiosources and tuna fishes that you have made in your scene need to be saved. 
+![The fox in the Unity scene](../images/fox-in-scene.webp "The fox in the scene")
 
 <br>
 
-*Models: [Snail by Rafael Rodrigues](https://skfb.ly/owonN), [Grass by MauroGonzalezA](https://skfb.ly/onVxA), [Flowers by Vish4More](https://skfb.ly/6DYxK)*
+## Find your model
 
-[CC License](https://creativecommons.org/licenses/by/4.0/)
+Unity is _not_ a modelling tool, so models are made elsewhere and imported. You don't need to make everything yourself though. There are lots of good places to find 3D models, both free and paid:
+
+- **[Unity Asset Store](https://assetstore.unity.com/)** — models, animations and sounds that import straight into Unity. This is what we use below.
+- **[Sketchfab](https://sketchfab.com/)** — a huge library, with many free models under Creative Commons licenses.
+- **[CGTrader](https://www.cgtrader.com/)** and **[TurboSquid](https://www.turbosquid.com/)** — large marketplaces with both free and paid models.
+
+For this example we use the free **[Toon Fox](https://assetstore.unity.com/packages/3d/characters/animals/toon-fox-183005)** by Pxltiger. It comes with a set of animations, which we will use later on the [Animations](/animations/) page.
+
+> Always check the license of a model before you use it in a published experience. Assets from the Unity Asset Store come with the [Standard Unity Asset Store EULA](https://unity.com/legal/as-terms), which allows you to use them in your own projects.
+
+<br>
+
+## Import the model into Unity
+
+1. Open the [Toon Fox page](https://assetstore.unity.com/packages/3d/characters/animals/toon-fox-183005) on the Asset Store, log in with your Unity account and press **Add to My Assets**.
+2. In Unity, open **Window > Package Management > Package Manager**, select **My Assets** and search for _Toon Fox_. Press **Download**.
+![Download the Toon Fox in the Package Manager](../images/fox-package-manager-download.webp "Download in the Package Manager")
+3. When the download is done, press **Import**.
+![Import the Toon Fox](../images/fox-package-manager-import.webp "Import")
+4. A window shows everything in the package. Leave everything ticked and press **Import**.
+![The Import Unity Package window](../images/fox-import-dialog.webp "Import Unity Package")
+5. The fox now appears in your Project window, in the folder `Fox`. Open `Fox > Prefabs` and drag the **Fox** into the Hierarchy.
+![Drag the Fox prefab into the Hierarchy](../images/fox-add-to-hierarchy.webp "Add the fox to the scene")
+
+<br>
+
+### Fix pink materials
+
+If your fox looks bright pink, its material was made for an older type of Unity project. Meadow uses the Universal Render Pipeline (URP), so the material needs to be converted.
+
+![A pink fox](../images/fox-pink.webp "A pink fox")
+
+1. In the Project window, open `Fox > Materials` and select **M_Fox**.
+2. In the top menu, choose **Edit > Rendering > Materials > Convert Selected Built-In Materials to Current SRP**, and press **Proceed** in the dialog that follows.
+![Convert the material to URP](../images/fox-convert-materials.webp "Convert Selected Built-In Materials")
+
+The fox gets its colours back. You can use the same trick on any older model you import.
+
+<br>
+
+### Remove the demo animation
+
+The fox comes with a demo **Animator Controller** that plays all of its animations one after the other, and makes it run off across the scene. We'll make our own on the [Animations](/animations/) page, so remove it for now:
+
+1. Select the **Fox** in the Hierarchy.
+2. In the **Animator** component in the Inspector, click the **Controller** field and press backspace, so it says **None**.
+
+![Remove the controller](../images/fox-remove-controller.webp "Controller set to None")
+
+<br>
+
+## Check the size
+
+Models often arrive in very different sizes. Unity's unit is meters, so a model made in centimeters can turn up a hundred times too big. In AR this matters a lot, as your work will appear at real scale in the world.
+
+1. An easy way to check the size is to compare it with a default cube, which is always 1 × 1 × 1 meter. Right click in the Hierarchy and choose **3D Object > Cube**.
+![Create a cube](../images/create-cube.webp "3D Object > Cube")
+2. Move the cube next to the fox. Our fox is almost two meters tall, a giant!
+![The fox next to a one meter cube](../images/fox-measurement-cube.webp "Measurement cube")
+3. Select the **Fox** and find the **Transform** component in the Inspector. Set **Scale** to `0.4` on all three axes. Tip: press the little chain icon to the left of Scale to keep the proportions.
+![Set the scale](../images/fox-scale.webp "Scale 0.4")
+4. Delete the cube, we don't need it anymore. Select it and press **Cmd + Delete** (**Ctrl + Delete** on Windows).
+
+<br>
+
+## Make a folder for your experience
+
+Keep everything that belongs to your experience in one folder. Later on, this folder is what gets uploaded to Meadow.
+
+1. Right click in an empty area of the Project window and choose **Create > Folder**.
+![Create a folder](../images/create-folder.webp "Create > Folder")
+2. Give it the name of your experience, for example `MyFirstExperience`.
+![Name the folder](../images/name-folder.webp "Name the folder")
+3. Double click the folder to open it.
+
+<br>
+
+## Add a sound
+
+Sound is one of the strongest tools you have in AR. A sound placed in space makes a virtual object feel present, even when you look away from it.
+
+Unity works with most common audio formats, like WAV, MP3 and OGG. Unity compresses all audio when the experience is built, so when audio is important, use a lossless format like WAV to avoid compressing it twice.
+
+1. Find a sound you would like to use, and drag it from Finder (or Explorer) into your experience folder.
+![Drag a sound into the folder](../images/add-audio-clip.webp "Add an audio clip")
+2. Now create an **Audio Source**, a virtual speaker in space. Right click in the Hierarchy and choose **Create Empty**. This creates an empty GameObject: an object with nothing but a position, rotation and scale.
+![Create Empty](../images/create-empty.webp "Create Empty")
+3. Name it `Forest Sound`, so you can keep track of it.
+4. With **Forest Sound** selected, press **Add Component** in the Inspector, search for **Audio Source** and select it.
+![Add an Audio Source](../images/add-component.webp "Add Component > Audio Source")
+5. In the Audio Source, press the small circle next to **Audio Generator** (this field is called **AudioClip** in older Unity versions).
+![The Audio Generator field](../images/assign-audio-clip.webp "Audio Generator")
+6. Double click your sound to assign it.
+![Select the sound](../images/select-audio-clip.webp "Select the sound")
+7. Tick **Loop**, so the sound keeps playing.
+8. Drag **Spatial Blend** all the way to **3D**. The sound now comes from a point in space, and gets quieter the further away you are.
+9. Under **3D Sound Settings**, set **Max Distance** to `3`. This makes the difference easy to hear when you walk around.
+
+Your Audio Source should now look like this:
+
+![Audio Source settings](../images/audiosource-settings.webp "Audio Source settings")
+
+<br>
+
+## Save your scene
+
+Most things you do in Unity are saved automatically, but **the scene is not**. Save it with **Cmd + S** (**Ctrl + S** on Windows) or **File > Save**. The first time, give it a name and save it in your experience folder.
+
+<br>
+
+---
+
+*Next: [Test your experience](/test-your-experience/) in the Unity editor.*
