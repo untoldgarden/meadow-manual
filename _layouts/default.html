@@ -70,7 +70,7 @@
       {% endcapture %}
       {% assign links = links | strip %}
       {% if links != "" %}<section>
-        <h4>Placement</h4>
+        <h4><a href="{{ '/placement/' | relative_url }}">Placement</a></h4>
         {{ links }}
       </section>{% endif %}
 

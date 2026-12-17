@@ -209,6 +209,20 @@ li {
   position: relative;
 }
 
+/* Section headings that link to a section overview page */
+.sidebar h4 a {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.sidebar h4 a:hover:not(.active) {
+  background: none;
+  color: var(--color-text-primary);
+}
+
 .sidebar a:hover:not(.active) {
   background: var(--color-bg-hover);
   color: var(--color-text-primary);
